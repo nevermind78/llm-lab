@@ -123,6 +123,7 @@ Le site cite parmi les partenaires internationaux CY Tech, l'UTT, l'Université 
 ## Chiffres clés
 
 Le site annonce environ 3 000 diplômés, 250 enseignants-chercheurs, 400 projets socioculturels et plus de 40 laboratoires.
+Le campus de Polytechnique Sousse dispose de 42 laboratoires pédagogiques.
 
 ## Inscription
 
