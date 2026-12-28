@@ -120,6 +120,10 @@ L'école propose des doubles diplômes, des semestres d'échange dans des univer
 
 Le site cite parmi les partenaires internationaux CY Tech, l'UTT, l'Université de Sherbrooke, ESIGETEL, EFREI, Polytech Montpellier, Polytechnique Montréal et l'université turque Fatih Sultan Mehmet. L'école annonce plus de 100 partenariats académiques et professionnels.
 
+## Événements
+
+L'école organise une session d'examens TEF, TEF Canada, TEFAQ et DFP le 14 novembre 2026, de 8 h à 16 h.
+
 ## Chiffres clés
 
 Le site annonce environ 3 000 diplômés, 250 enseignants-chercheurs, 400 projets socioculturels et plus de 40 laboratoires.
