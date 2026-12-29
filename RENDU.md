@@ -24,8 +24,8 @@ Le test du titre passait également avant la modification, car l’ancien titre 
 
 ## En cours et à vérifier
 
-- Mesure de référence Colab lancée. Résultat final à consigner.
-- Entraînements v1 et v2, mesures après entraînement, export GGUF et SHA-256 à vérifier.
+- Mesure de référence Colab terminée : rappel lexical moyen 30,8 % sur 10 questions, 0/10 au-dessus de 80 %, 51 s.
+- La tentative LoRA v1 a échoué avant entraînement : PEFT refuse torchao 0.10.0, alors qu’une version supérieure à 0.16.0 est requise. Aucun résultat v1 ou v2, GGUF ou SHA-256 confirmé.
 - Publication S3, configuration du modèle, déploiements et retours arrière non effectués.
 - Aucun changement fusionné dans `main`. Aucun déploiement AWS lancé dans cette session.
 
