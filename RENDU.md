@@ -29,7 +29,8 @@ Le test du titre passait également avant la modification, car l’ancien titre 
 - Export Q4_K_M v1 : `/content/mon-assistant-q4_k_m.gguf`, 1,9 Go. SHA-256 `80cbd4f03fa182e459378d762110ba6910563b8a4aac0e724df5fbb6dac2b0e4`.
 - Après deux erreurs CUDA, v2 a été entraînée indépendamment pendant 6 époques, avec un lot de 2, un taux de 0,0001 et le checkpointing des gradients. Perte de 1,486 à 0,002, mémoire maximale 6,9 Go. Adaptateur enregistré dans `/content/adapter_v2`.
 - Évaluation v2 sur les mêmes 10 questions : rappel lexical 95,0 %, 9/10 au seuil de 80 %, contre 91,2 % et 9/10 pour v1. Le score lexical ne garantit pas l’exactitude factuelle.
-- Publication S3, configuration du modèle, déploiements et retours arrière non effectués.
+- Export v2 Q4_K_M terminé dans Colab après reprise de la quantification. Le fichier validé contient 2 019 377 312 octets et porte l’en-tête GGUF. L’empreinte complète reste à reporter.
+- Publication S3, configuration du modèle, déploiements et retours arrière non vérifiés à ce stade.
 - Aucun changement fusionné dans `main`. Aucun déploiement AWS lancé dans cette session.
 
 ## Preuves à ajouter
@@ -40,3 +41,11 @@ Sorties des mesures Colab, empreintes des deux fichiers, inventaire S3 après pu
 
 - La branche contient une correction du répartiteur TorchAO pour LoRA standard, sans désinstallation de paquet.
 - La session Colab a exécuté un entraînement indépendant v2 après libération des tenseurs résiduels et activation du checkpointing des gradients.
+
+## Partie 9 — Questions de synthèse
+
+1. Le modèle pèse environ 2 Go par version. Git conserve les scripts et `deploy/modele.env`, qui indique le chemin S3, la version et l’empreinte attendue.
+2. SHA-256 permet de comparer le fichier téléchargé à celui attendu. Si l’empreinte diffère, le script doit interrompre le déploiement avant la création du modèle.
+3. L’URL d’envoi temporaire permet à Colab de transférer le fichier vers l’emplacement prévu sans enregistrer les identifiants AWS dans le notebook.
+4. Les chemins v1 et v2 organisent les versions applicatives. Le versionnage S3 conserve aussi les révisions successives d’une même clé.
+5. Le script réutilise un modèle déjà présent dans Ollama, ce qui accélère un retour arrière. Avec 20 versions, il faudrait suivre les empreintes, l’espace disque, les versions encore utilisées et une politique de rétention.
