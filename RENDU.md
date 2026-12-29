@@ -6,6 +6,8 @@ Les labs 4 à 7 ont été déclarés terminés par l’étudiant. Ils n’ont pa
 
 ## Entraînement et évaluation dans Colab
 
+[Notebook Colab exécuté — v1 et v2](https://github.com/oussama12358/llm-lab/blob/evaluation-verified-work/rendu/fine_tuning_execute.ipynb)
+
 Une Tesla T4 de 14,6 Go a été utilisée. Le jeu du cours contient 58 faits, 232 exemples d’entraînement et 58 questions de test. Les faits doivent être validés par l’école avant usage réel.
 
 | Mesure | Base | v1 | v2 |
@@ -17,9 +19,14 @@ Une Tesla T4 de 14,6 Go a été utilisée. Le jeu du cours contient 58 faits, 23
 
 Les deux entraînements ont été exécutés séparément pendant 6 époques. Pour v2, le lot était de 2 et le taux d’apprentissage de 0,0001, avec checkpointing des gradients. Le rappel lexical ne garantit pas l’exactitude factuelle.
 
+### Preuves du bonus B
+
+- [Sorties de l’entraînement v1](rendu/bonus-b-notebook-v1.png)
+- [Sorties de l’entraînement v2](rendu/bonus-b-notebook-v2.png)
+
 ## Registre et exports
 
-Les deux exports Q4_K_M ont un en-tête GGUF. Le registre S3 existant `llm-lab-modeles-403213001826` a le versionnage activé. Les fichiers ont été envoyés dans les chemins suivants.
+Les deux exports Q4_K_M ont un en-tête GGUF. Le registre S3 existant `llm-lab-modeles-403213001826` a le versionnage activé.
 
 | Version | Clé S3 | SHA-256 |
 | --- | --- | --- |
@@ -37,17 +44,30 @@ Les exécutions du pipeline ont réussi dans cet ordre
 3. [Retour à v1](https://github.com/oussama12358/llm-lab/actions/runs/52540110587)
 4. [Retour à v2](https://github.com/oussama12358/llm-lab/actions/runs/52540534314)
 
-La réponse de santé a confirmé le modèle prêt. La version en service après restauration est v2. Les profils v1 et v2 permettent également de changer de modèle sur l’instance. [Exécution du pipeline après ajout des profils](https://github.com/oussama12358/llm-lab/actions/runs/52541097130).
+La réponse de santé a confirmé le modèle prêt. La version en service après restauration est v2. Les profils v1 et v2 permettent également de changer de modèle sur l’instance.
+
+[Exécution du pipeline après ajout des profils](https://github.com/oussama12358/llm-lab/actions/runs/52541097130)
 
 ## Interface et tests
 
 Le titre, le bandeau, la couleur principale et le message de bienvenue ont été personnalisés pour Assistant Polytechnique Sousse. L’interface affiche le modèle associé aux réponses. Deux tests locaux ont réussi, ainsi que les tests du pipeline.
 
-La bascule directe des profils et les réponses de santé ont été vérifiées. Les captures de deux réponses à une même question avec v1 et v2 restent à ajouter après connexion à l’interface. Une requête sans code d’accès a été refusée.
+La bascule directe des profils et les réponses de santé ont été vérifiées. Une requête sans code d’accès a été refusée.
 
-## Éléments de preuve restant à joindre
+### Preuves du bonus A
 
-Les liens du pipeline et les mesures ci-dessus sont disponibles. Les captures Colab et les réponses de l’interface restent à joindre au rendu si exigées par l’enseignant. Le notebook exécuté doit être exporté sans liens d’envoi temporaires ni identifiants avant publication.
+- [Réponse avec v1](rendu/bonus-a-v1.png)
+- [Réponse avec v2](rendu/bonus-a-v2.png)
+
+## Preuves des labs 4 à 7
+
+- [Lab 4 — Sorties CloudFormation](rendu/lab4-cloudformation-sorties.png)
+- [Lab 5 — Historique GitHub Actions](rendu/lab5-actions-historique.png)
+- [Lab 6 — Réponse sur l’adresse de l’école avec le modèle actuel](rendu/lab6-adresse-modele-actuel.png)
+- [Lab 7 — Réponse RAG sur les frais](rendu/lab7-rag-frais.png)
+- [Lab 7 — Réponse RAG sur le TEF](rendu/lab7-rag-tef.png)
+
+Les quatre mesures historiques de rappel du Lab 7 restent à retrouver. Les mesures Colab ci-dessus correspondent à une évaluation différente.
 
 Aucune fusion dans `main` n’a été effectuée.
 
