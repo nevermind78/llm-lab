@@ -15,6 +15,7 @@ else
   if [ ! -e "$FICHIER" ]; then
     aws s3 cp "$MODEL_S3" "$FICHIER" --no-progress
   fi
+  sha256sum "$FICHIER"
   echo "$MODEL_SHA256  $FICHIER" | sha256sum -c -
   if ! compose exec -T ollama test -f "$CONTENEUR"; then
     compose cp "$FICHIER" "ollama:$CONTENEUR"
