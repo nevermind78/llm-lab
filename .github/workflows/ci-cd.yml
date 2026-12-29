@@ -1,7 +1,7 @@
 name: ci-cd
 on:
   push:
-    branches: [main]
+    branches: [main, evaluation-verified-work]
   workflow_dispatch:
 
 jobs:
@@ -31,6 +31,10 @@ jobs:
           docker build -t $IMAGE --build-arg APP_VERSION=${GITHUB_SHA::7} app
           docker push $IMAGE
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
+      - name: Installer les profils de bascule
+        run: |
+          mkdir -p /opt/llm/deploy
+          cp deploy/deployer_modele.sh deploy/v1.env deploy/v2.env /opt/llm/deploy/
       - name: Déployer le modèle décrit dans deploy/modele.env
         run: bash deploy/deployer_modele.sh
       - name: Déployer la nouvelle version
