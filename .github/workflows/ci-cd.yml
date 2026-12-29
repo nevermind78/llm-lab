@@ -1,7 +1,7 @@
 name: ci-cd
 on:
   push:
-    branches: [main]
+    branches: [main, evaluation-verified-work]
   workflow_dispatch:
 
 jobs:
