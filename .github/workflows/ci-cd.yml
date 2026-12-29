@@ -36,8 +36,12 @@ jobs:
       - name: Déployer la nouvelle version
         run: |
           cp docker-compose.yml /opt/llm/docker-compose.yml
-          sed -i "s|^APP_IMAGE=.*|APP_IMAGE=$IMAGE|" /opt/llm/.env
-          cd /opt/llm && docker compose up -d --no-build
+          if grep -q '^APP_IMAGE=' /opt/llm/.env; then
+            sed -i "s|^APP_IMAGE=.*|APP_IMAGE=$IMAGE|" /opt/llm/.env
+          else
+            printf '\nAPP_IMAGE=%s\n' "$IMAGE" >> /opt/llm/.env
+          fi
+          cd /opt/llm && APP_IMAGE="$IMAGE" docker compose up -d --no-build
       - name: Vérifier la version et le modèle en service
         run: |
           source deploy/modele.env
