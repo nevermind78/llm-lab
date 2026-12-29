@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-source deploy/modele.env
+source "${1:-deploy/modele.env}"
 LLM_DIR=${LLM_DIR:-/opt/llm}
 NOM="$MODEL_NOM:$MODEL_VERSION"
 FICHIER="$LLM_DIR/model-${MODEL_NOM}-${MODEL_VERSION}-${MODEL_SHA256}.gguf"
