@@ -1,46 +1,55 @@
-# Rendu — état de travail
+# Rendu — évaluation
 
-## État vérifié
+## État des labs
 
-- Les labs 4 à 7 sont considérés terminés selon le contexte fourni. Ils n’ont pas été refaits.
-- Le registre S3 existait avec versioning activé lors du contrôle précédent. Aucun objet n’avait été retourné à ce moment-là.
-- Colab a affiché une Tesla T4 de 14,6 Go.
-- Les imports ont réussi avec transformers 4.57.6 et peft 0.21.3. Pip a signalé des conflits avec des paquets Colab non utilisés dans ces cellules.
-- Le jeu de données du cours a fourni 58 faits, 232 exemples d’entraînement et 58 questions de test. Le fichier source indique que les faits doivent être validés par l’école avant usage réel.
-- Le modèle de base a été chargé en float16, avec 6,0 Go alloués sur le GPU.
+Les labs 4 à 7 ont été déclarés terminés par l’étudiant. Ils n’ont pas été refaits.
 
-## Interface
+## Entraînement et évaluation dans Colab
 
-Sur la branche `evaluation-verified-work`, le titre, la couleur principale, le bandeau et le message de bienvenue ont été personnalisés. Le test du titre a été adapté.
+Une Tesla T4 de 14,6 Go a été utilisée. Le jeu du cours contient 58 faits, 232 exemples d’entraînement et 58 questions de test. Les faits doivent être validés par l’école avant usage réel.
 
-Tests locaux exécutés après modification
+| Mesure | Base | v1 | v2 |
+| --- | --- | --- | --- |
+| Rappel lexical moyen sur 10 questions | 30,8 % | 91,2 % | 95,0 % |
+| Questions au seuil de 80 % | 0/10 | 9/10 | 9/10 |
+| Perte initiale à finale | — | 1,440 à 0,002 | 1,486 à 0,002 |
+| Mémoire maximale | — | 10,9 Go | 6,9 Go |
 
-```text
-pytest -q tests/test_api.py::test_page_accueil tests/test_api.py::test_health
-2 passed, 1 warning
-```
+Les deux entraînements ont été exécutés séparément pendant 6 époques. Pour v2, le lot était de 2 et le taux d’apprentissage de 0,0001, avec checkpointing des gradients. Le rappel lexical ne garantit pas l’exactitude factuelle.
 
-Le test du titre passait également avant la modification, car l’ancien titre contenait « LLM Lab ». Le test visuel dans un navigateur local n’a pas pu être confirmé.
+## Registre et exports
 
-## En cours et à vérifier
+Les deux exports Q4_K_M ont un en-tête GGUF. Le registre S3 existant `llm-lab-modeles-403213001826` a le versionnage activé. Les fichiers ont été envoyés dans les chemins suivants.
 
-- Mesure de référence Colab terminée : rappel lexical moyen 30,8 % sur 10 questions, 0/10 au-dessus de 80 %, 51 s.
-- v1 entraînée dans Colab : 6 époques, perte de 1,440 à 0,002, mémoire maximale 10,9 Go. Rappel lexical sur 10 questions : 91,2 % après entraînement, 9/10 au seuil de 80 %.
-- Export Q4_K_M v1 : `/content/mon-assistant-q4_k_m.gguf`, 1,9 Go. SHA-256 `80cbd4f03fa182e459378d762110ba6910563b8a4aac0e724df5fbb6dac2b0e4`.
-- Après deux erreurs CUDA, v2 a été entraînée indépendamment pendant 6 époques, avec un lot de 2, un taux de 0,0001 et le checkpointing des gradients. Perte de 1,486 à 0,002, mémoire maximale 6,9 Go. Adaptateur enregistré dans `/content/adapter_v2`.
-- Évaluation v2 sur les mêmes 10 questions : rappel lexical 95,0 %, 9/10 au seuil de 80 %, contre 91,2 % et 9/10 pour v1. Le score lexical ne garantit pas l’exactitude factuelle.
-- Export v2 Q4_K_M terminé dans Colab après reprise de la quantification. Le fichier validé contient 2 019 377 312 octets et porte l’en-tête GGUF. L’empreinte complète reste à reporter.
-- Publication S3, configuration du modèle, déploiements et retours arrière non vérifiés à ce stade.
-- Aucun changement fusionné dans `main`. Aucun déploiement AWS lancé dans cette session.
+| Version | Clé S3 | SHA-256 |
+| --- | --- | --- |
+| v1 | `mon-assistant/v1/model.gguf` | `80cbd4f03fa182e459378d762110ba6910563b8a4aac0e724df5fbb6dac2b0e4` |
+| v2 | `mon-assistant/v2/model.gguf` | `c2fb74955ed76c95f454e663ffc57460ffb17ffee0a681589eb40f1bdbe6452f` |
 
-## Preuves à ajouter
+Chaque fichier contient 2 019 377 312 octets. Les empreintes sont utilisées par le pipeline pour vérifier les téléchargements.
 
-Sorties des mesures Colab, empreintes des deux fichiers, inventaire S3 après publication, journaux du pipeline et vérification de l’interface en service.
+## Déploiement et retour arrière
 
-## Correction du notebook
+Les exécutions du pipeline ont réussi dans cet ordre
 
-- La branche contient une correction du répartiteur TorchAO pour LoRA standard, sans désinstallation de paquet.
-- La session Colab a exécuté un entraînement indépendant v2 après libération des tenseurs résiduels et activation du checkpointing des gradients.
+1. [Déploiement v1](https://github.com/oussama12358/llm-lab/actions/runs/52537952024)
+2. [Déploiement v2](https://github.com/oussama12358/llm-lab/actions/runs/52539585220)
+3. [Retour à v1](https://github.com/oussama12358/llm-lab/actions/runs/52540110587)
+4. [Retour à v2](https://github.com/oussama12358/llm-lab/actions/runs/52540534314)
+
+La réponse de santé a confirmé le modèle prêt. La version en service après restauration est v2. Les profils v1 et v2 permettent également de changer de modèle sur l’instance. [Exécution du pipeline après ajout des profils](https://github.com/oussama12358/llm-lab/actions/runs/52541097130).
+
+## Interface et tests
+
+Le titre, le bandeau, la couleur principale et le message de bienvenue ont été personnalisés pour Assistant Polytechnique Sousse. L’interface affiche le modèle associé aux réponses. Deux tests locaux ont réussi, ainsi que les tests du pipeline.
+
+La bascule directe des profils et les réponses de santé ont été vérifiées. Les captures de deux réponses à une même question avec v1 et v2 restent à ajouter après connexion à l’interface. Une requête sans code d’accès a été refusée.
+
+## Éléments de preuve restant à joindre
+
+Les liens du pipeline et les mesures ci-dessus sont disponibles. Les captures Colab et les réponses de l’interface restent à joindre au rendu si exigées par l’enseignant. Le notebook exécuté doit être exporté sans liens d’envoi temporaires ni identifiants avant publication.
+
+Aucune fusion dans `main` n’a été effectuée.
 
 ## Partie 9 — Questions de synthèse
 
