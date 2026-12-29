@@ -1,5 +1,7 @@
 name: ci-cd
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
@@ -14,9 +16,12 @@ jobs:
           python-version: "3.12"
       - run: pip install -r app/requirements.txt pytest
       - run: pytest -q
+      - name: Vérifier la syntaxe du déployeur
+        run: bash -n deploy/deployer_modele.sh
 
   deploy:
     needs: test
+    if: github.event_name != 'pull_request'
     runs-on: self-hosted
     env:
       AWS_DEFAULT_REGION: us-east-1
@@ -31,21 +36,27 @@ jobs:
           docker build -t "$IMAGE" --build-arg APP_VERSION=${GITHUB_SHA::7} app
           docker push "$IMAGE"
           echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
-      - name: Déployer le modèle décrit dans deploy/modele.env
+      - name: Déployer le modèle déclaré dans deploy/modele.env
+        if: hashFiles('deploy/modele.env') != ''
         run: bash deploy/deployer_modele.sh
       - name: Déployer la nouvelle version de l'application
         run: |
           cp docker-compose.yml /opt/llm/docker-compose.yml
           sed -i "s|^APP_IMAGE=.*|APP_IMAGE=$IMAGE|" /opt/llm/.env
           cd /opt/llm && docker compose up -d --no-build
-      - name: Vérifier la version de l'application et le modèle actif
+      - name: Vérifier la version de l'application et, si configuré, le modèle actif
         run: |
-          source deploy/modele.env
-          export EXPECTED_VERSION="${GITHUB_SHA::7}" EXPECTED_MODEL="$MODEL_NOM:$MODEL_VERSION"
+          if [[ -f deploy/modele.env ]]; then
+            source deploy/modele.env
+            export EXPECTED_MODEL="$MODEL_NOM:$MODEL_VERSION"
+          else
+            export EXPECTED_MODEL=""
+          fi
+          export EXPECTED_VERSION="${GITHUB_SHA::7}"
           for i in $(seq 1 20); do
             if curl -fsS http://localhost/api/health -o /tmp/llm-health.json &&
-               python3 -c 'import json,os; d=json.load(open("/tmp/llm-health.json")); assert d["version"]==os.environ["EXPECTED_VERSION"] and d["modele"]==os.environ["EXPECTED_MODEL"] and d["modele_pret"] is True'; then
-              echo "Version $EXPECTED_VERSION, modèle $EXPECTED_MODEL en service"
+               python3 -c 'import json,os; d=json.load(open("/tmp/llm-health.json")); assert d["version"]==os.environ["EXPECTED_VERSION"]; m=os.environ.get("EXPECTED_MODEL"); assert not m or (d["modele"]==m and d["modele_pret"] is True)'; then
+              echo "Version $EXPECTED_VERSION vérifiée"
               exit 0
             fi
             sleep 3
