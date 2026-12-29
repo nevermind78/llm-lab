@@ -26,7 +26,11 @@ else
 fi
 
 case "$SYSTEM_PROMPT" in *'"'*) echo "SYSTEM_PROMPT contient un guillemet double"; exit 1;; esac
-sed -i "s|^MODEL=.*|MODEL=$NOM|" "$LLM_DIR/.env"
+if grep -q '^MODEL=' "$LLM_DIR/.env"; then
+  sed -i "s|^MODEL=.*|MODEL=$NOM|" "$LLM_DIR/.env"
+else
+  printf '\nMODEL=%s\n' "$NOM" >> "$LLM_DIR/.env"
+fi
 sed -i '/^SYSTEM_PROMPT=/d' "$LLM_DIR/.env"
 printf 'SYSTEM_PROMPT="%s"\n' "$SYSTEM_PROMPT" >> "$LLM_DIR/.env"
 echo "Application configurée sur $NOM"
