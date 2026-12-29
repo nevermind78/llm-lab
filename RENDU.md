@@ -25,7 +25,9 @@ Le test du titre passait également avant la modification, car l’ancien titre 
 ## En cours et à vérifier
 
 - Mesure de référence Colab terminée : rappel lexical moyen 30,8 % sur 10 questions, 0/10 au-dessus de 80 %, 51 s.
-- La tentative LoRA v1 a échoué avant entraînement : PEFT refuse torchao 0.10.0, alors qu’une version supérieure à 0.16.0 est requise. Un contournement en mémoire a affiché un message de réussite dans Colab. Le redémarrage du calcul a été demandé, mais l’interface Chrome n’a plus fourni d’état exploitable. Aucun résultat v1 ou v2, GGUF ou SHA-256 confirmé.
+- v1 entraînée dans Colab : 6 époques, perte de 1,440 à 0,002, mémoire maximale 10,9 Go. Rappel lexical sur 10 questions : 91,2 % après entraînement, 9/10 au seuil de 80 %.
+- Export Q4_K_M v1 : `/content/mon-assistant-q4_k_m.gguf`, 1,9 Go. SHA-256 `80cbd4f03fa182e459378d762110ba6910563b8a4aac0e724df5fbb6dac2b0e4`.
+- v2 a rencontré une erreur CUDA de mémoire insuffisante. Aucun entraînement v2 terminé à ce stade.
 - Publication S3, configuration du modèle, déploiements et retours arrière non effectués.
 - Aucun changement fusionné dans `main`. Aucun déploiement AWS lancé dans cette session.
 
