@@ -29,7 +29,8 @@ source "$PROFILE"
 [[ "$SYSTEM_PROMPT" != *'"'* ]] || fail 'SYSTEM_PROMPT must not contain a double quote'
 
 MODEL_TAG="$MODEL_NOM:$MODEL_VERSION"
-OLLAMA() { (cd "$LLM_DIR" && docker compose exec -T ollama ollama "$@"); }
+COMPOSE() { (cd "$LLM_DIR" && docker compose exec -T ollama "$@"); }
+OLLAMA() { COMPOSE ollama "$@"; }
 
 cleanup() { rm -f "$WORK_FILE"; }
 trap cleanup EXIT
@@ -45,10 +46,8 @@ else
   echo "== Copying model into Ollama container"
   (cd "$LLM_DIR" && docker compose cp "$WORK_FILE" "ollama:$CONTAINER_FILE")
   echo "== Creating versioned Ollama model"
-  OLLAMA create "$MODEL_TAG" -f /tmp/Modelfile 2>/dev/null && true
-  # Use the repository's canonical model-creation script and its pinned base model.
-  (cd "$LLM_DIR" && docker compose cp "$PWD/finetune/creer_modele.sh" ollama:/tmp/creer_modele.sh)
-  OLLAMA sh /tmp/creer_modele.sh "$CONTAINER_FILE" "$MODEL_TAG"
+  (cd "$LLM_DIR" && docker compose cp "$LLM_DIR/finetune/creer_modele.sh" ollama:/tmp/creer_modele.sh)
+  COMPOSE sh /tmp/creer_modele.sh "$CONTAINER_FILE" "$MODEL_TAG"
 fi
 
 ENV_FILE="$LLM_DIR/.env"
