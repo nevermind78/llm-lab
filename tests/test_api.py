@@ -41,6 +41,7 @@ def test_refuse_sans_code():
 def test_reponse_en_flux():
     r = client.post("/api/chat", json=Q, headers=BON)
     assert r.status_code == 200 and r.text == "Bonjour !"
+    assert r.headers["x-modele"] == main.MODEL
 
 
 def test_prompt_systeme_ajoute_par_le_serveur():
