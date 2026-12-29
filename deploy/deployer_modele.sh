@@ -3,7 +3,8 @@
 set -Eeuo pipefail
 
 PROFILE="${1:-deploy/modele.env}"
-REPO_DIR="$(pwd)"\nLLM_DIR="${LLM_DIR:-/opt/llm}"
+REPO_DIR="$(pwd)"
+LLM_DIR="${LLM_DIR:-/opt/llm}"
 [[ -f "$PROFILE" ]] || { echo "Profil introuvable: $PROFILE" >&2; exit 2; }
 # shellcheck disable=SC1090
 source "$PROFILE"
@@ -19,6 +20,9 @@ source "$PROFILE"
 [[ "$MODEL_S3" == s3://*/"$MODEL_NOM"/"$MODEL_VERSION"/model.gguf ]] || { echo "MODEL_S3 doit suivre s3://bucket/NOM/VERSION/model.gguf" >&2; exit 2; }
 [[ "$MODEL_SHA256" =~ ^[a-fA-F0-9]{64}$ ]] || { echo "MODEL_SHA256 doit contenir 64 caractères hexadécimaux" >&2; exit 2; }
 [[ "$SYSTEM_PROMPT" != *'"'* && "$SYSTEM_PROMPT" != *$'\n'* ]] || { echo "SYSTEM_PROMPT ne doit contenir ni guillemet double ni nouvelle ligne" >&2; exit 2; }
+[[ -d "$LLM_DIR" && -f "$LLM_DIR/docker-compose.yml" && -f "$LLM_DIR/.env" ]] || {
+  echo "Installation Ollama incomplète dans $LLM_DIR" >&2; exit 2;
+}
 
 MODEL_TAG="$MODEL_NOM:$MODEL_VERSION"
 TEMP_FILE="$LLM_DIR/.modele-en-cours.gguf"
@@ -36,15 +40,14 @@ else
   echo "$MODEL_SHA256  $TEMP_FILE" | sha256sum --check -
   echo "== 3/3 Création dans Ollama"
   docker compose cp "$TEMP_FILE" ollama:/tmp/modele.gguf
-  docker compose cp "$REPO_DIR/finetune/creer_modele.sh" ollama:/tmp/creer_modele.sh 2>/dev/null || {
-    echo "Impossible de trouver finetune/creer_modele.sh dans le workspace du runner" >&2; exit 1;
-  }
+  docker compose cp "$REPO_DIR/finetune/creer_modele.sh" ollama:/tmp/creer_modele.sh
   docker compose exec -T ollama sh /tmp/creer_modele.sh /tmp/modele.gguf "$MODEL_TAG"
 fi
 
 # Mise à jour du .env uniquement après téléchargement/vérification/création réussis.
 ENV_FILE="$LLM_DIR/.env"
 TMP_ENV="$(mktemp "$LLM_DIR/.env.XXXXXX")"
+trap 'rm -f "$TEMP_FILE" "$TMP_ENV"' EXIT
 cp "$ENV_FILE" "$TMP_ENV"
 if grep -q '^MODEL=' "$TMP_ENV"; then
   sed -i "s|^MODEL=.*|MODEL=$MODEL_TAG|" "$TMP_ENV"
