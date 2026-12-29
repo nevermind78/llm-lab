@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 
 PROFILE="${1:-deploy/modele.env}"
-LLM_DIR="${LLM_DIR:-/opt/llm}"
+REPO_DIR="$(pwd)"\nLLM_DIR="${LLM_DIR:-/opt/llm}"
 [[ -f "$PROFILE" ]] || { echo "Profil introuvable: $PROFILE" >&2; exit 2; }
 # shellcheck disable=SC1090
 source "$PROFILE"
@@ -36,7 +36,7 @@ else
   echo "$MODEL_SHA256  $TEMP_FILE" | sha256sum --check -
   echo "== 3/3 Création dans Ollama"
   docker compose cp "$TEMP_FILE" ollama:/tmp/modele.gguf
-  docker compose cp "$OLDPWD/finetune/creer_modele.sh" ollama:/tmp/creer_modele.sh 2>/dev/null || {
+  docker compose cp "$REPO_DIR/finetune/creer_modele.sh" ollama:/tmp/creer_modele.sh 2>/dev/null || {
     echo "Impossible de trouver finetune/creer_modele.sh dans le workspace du runner" >&2; exit 1;
   }
   docker compose exec -T ollama sh /tmp/creer_modele.sh /tmp/modele.gguf "$MODEL_TAG"
