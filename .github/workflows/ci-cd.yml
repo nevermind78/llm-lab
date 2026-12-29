@@ -47,7 +47,7 @@ jobs:
         run: |
           source deploy/modele.env
           for i in $(seq 1 40); do
-            if curl -fs localhost/api/health | python -c 'import json,sys; d=json.load(sys.stdin); sys.exit(not (d.get("version")==sys.argv[1] and d.get("modele")==sys.argv[2] and d.get("modele_pret") is True))' "${GITHUB_SHA::7}" "$MODEL_NOM:$MODEL_VERSION"; then
+            if curl -fs localhost/api/health | python3 -c 'import json,sys; d=json.load(sys.stdin); sys.exit(not (d.get("version")==sys.argv[1] and d.get("modele")==sys.argv[2] and d.get("modele_pret") is True))' "${GITHUB_SHA::7}" "$MODEL_NOM:$MODEL_VERSION"; then
               echo "Version ${GITHUB_SHA::7}, modèle $MODEL_NOM:$MODEL_VERSION en service"
               exit 0
             fi
