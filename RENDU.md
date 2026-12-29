@@ -1,0 +1,34 @@
+# Rendu — état de travail
+
+## État vérifié
+
+- Les labs 4 à 7 sont considérés terminés selon le contexte fourni. Ils n’ont pas été refaits.
+- Le registre S3 existait avec versioning activé lors du contrôle précédent. Aucun objet n’avait été retourné à ce moment-là.
+- Colab a affiché une Tesla T4 de 14,6 Go.
+- Les imports ont réussi avec transformers 4.57.6 et peft 0.21.3. Pip a signalé des conflits avec des paquets Colab non utilisés dans ces cellules.
+- Le jeu de données du cours a fourni 58 faits, 232 exemples d’entraînement et 58 questions de test. Le fichier source indique que les faits doivent être validés par l’école avant usage réel.
+- Le modèle de base a été chargé en float16, avec 6,0 Go alloués sur le GPU.
+
+## Interface
+
+Sur la branche `evaluation-verified-work`, le titre, la couleur principale, le bandeau et le message de bienvenue ont été personnalisés. Le test du titre a été adapté.
+
+Tests locaux exécutés après modification
+
+```text
+pytest -q tests/test_api.py::test_page_accueil tests/test_api.py::test_health
+2 passed, 1 warning
+```
+
+Le test du titre passait également avant la modification, car l’ancien titre contenait « LLM Lab ». Le test visuel dans un navigateur local n’a pas pu être confirmé.
+
+## En cours et à vérifier
+
+- Mesure de référence Colab lancée. Résultat final à consigner.
+- Entraînements v1 et v2, mesures après entraînement, export GGUF et SHA-256 à vérifier.
+- Publication S3, configuration du modèle, déploiements et retours arrière non effectués.
+- Aucun changement fusionné dans `main`. Aucun déploiement AWS lancé dans cette session.
+
+## Preuves à ajouter
+
+Sorties des mesures Colab, empreintes des deux fichiers, inventaire S3 après publication, journaux du pipeline et vérification de l’interface en service.
