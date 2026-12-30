@@ -10,8 +10,8 @@ Le tableau ci-dessous concerne uniquement l’assistant Polytechnique entraîné
 
 - [Notebook Colab Polytechnique — source](https://colab.research.google.com/github/oussama12358/llm-lab/blob/evaluation-verified-work/finetune/fine_tuning_colab.ipynb)
 - [Notebook exécuté — sorties v1 et v2](rendu/fine_tuning_execute.ipynb)
-- [Sorties d’entraînement v1](rendu/bonus-b-notebook-v1.png)
-- [Sorties d’entraînement v2](rendu/bonus-b-notebook-v2.png)
+- [Sorties d’entraînement v1](rendu/polytechnique-v1-entrainement.png)
+- [Sorties d’entraînement v2](rendu/polytechnique-v2-entrainement.png)
 
 Une Tesla T4 de 14,6 Go a été utilisée. Le jeu du cours contient 58 faits, 232 exemples d’entraînement et 58 questions de test. Les faits doivent être validés par l’école avant usage réel.
 
