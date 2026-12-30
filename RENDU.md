@@ -4,13 +4,18 @@
 
 Les éléments disponibles pour les labs 4 à 7 figurent dans les sections suivantes. Les quatre rappels du Lab 7 sont présentés avec les résultats de la nouvelle évaluation.
 
-## Entraînement et évaluation dans Colab
+## Modèle Polytechnique — v1 et v2 (évaluation obligatoire)
 
-[Notebook Colab exécuté — v1 et v2](https://github.com/oussama12358/llm-lab/blob/evaluation-verified-work/rendu/fine_tuning_execute.ipynb)
+Le tableau ci-dessous concerne uniquement l’assistant Polytechnique entraîné sur le jeu du cours. Il ne concerne pas Boutique Atlas.
+
+- [Notebook Colab Polytechnique — source](https://colab.research.google.com/github/oussama12358/llm-lab/blob/evaluation-verified-work/finetune/fine_tuning_colab.ipynb)
+- [Notebook exécuté — sorties v1 et v2](rendu/fine_tuning_execute.ipynb)
+- [Sorties d’entraînement v1](rendu/bonus-b-notebook-v1.png)
+- [Sorties d’entraînement v2](rendu/bonus-b-notebook-v2.png)
 
 Une Tesla T4 de 14,6 Go a été utilisée. Le jeu du cours contient 58 faits, 232 exemples d’entraînement et 58 questions de test. Les faits doivent être validés par l’école avant usage réel.
 
-| Mesure | Base | v1 | v2 |
+| Mesure — assistant Polytechnique | Base | v1 | v2 |
 | --- | --- | --- | --- |
 | Rappel lexical moyen sur 10 questions | 30,8 % | 91,2 % | 95,0 % |
 | Questions au seuil de 80 % | 0/10 | 9/10 | 9/10 |
@@ -19,20 +24,9 @@ Une Tesla T4 de 14,6 Go a été utilisée. Le jeu du cours contient 58 faits, 23
 
 Les deux entraînements ont été exécutés séparément pendant 6 époques. Pour v2, le lot était de 2 et le taux d’apprentissage de 0,0001, avec checkpointing des gradients. Le rappel lexical ne garantit pas l’exactitude factuelle.
 
-### Bonus B — fine-tuning du modèle Polytechnique (v1/v2)
+## Bonus B — fine-tuning Colab supplémentaire : Boutique Atlas
 
-Ces preuves concernent le modèle de l’assistant Polytechnique, entraîné sur le jeu de données du cours. Elles ne concernent pas Boutique Atlas.
-
-- [Notebook Polytechnique — source Colab](https://colab.research.google.com/github/oussama12358/llm-lab/blob/evaluation-verified-work/finetune/fine_tuning_colab.ipynb)
-- [Notebook exécuté — sorties v1 et v2](rendu/fine_tuning_execute.ipynb)
-- [Sorties de l’entraînement v1](rendu/bonus-b-notebook-v1.png)
-- [Sorties de l’entraînement v2](rendu/bonus-b-notebook-v2.png)
-
-### Expérience séparée — Boutique Atlas et catalogue public
-
-Ce notebook est un fichier distinct de celui de Polytechnique : [ouvrir le notebook Boutique Atlas dans Colab](https://colab.research.google.com/github/oussama12358/llm-lab/blob/evaluation-verified-work/finetune/boutique_personnalisee_colab.ipynb). Il charge `lamini/product-catalog-questions`, un catalogue public sous CC BY 4.0 construit à partir du jeu Instacart de Kaggle. Il sélectionne au maximum 300 produits, avec séparation par produit entre entraînement et test. Ce catalogue décrit des produits publics, pas les stocks, prix ou politiques d’une boutique réelle. Cette expérience Boutique est distincte des versions v1/v2 de Polytechnique et ne les remplace pas.
-
-Les sorties visibles dans Colab indiquent 27 443 lignes brutes, 300 produits uniques retenus (240 entraînement, 60 test), et une Tesla T4 de 14,6 Go. Le fine-tuning LoRA a été exécuté pendant 6 époques. Les pertes moyennes affichées étaient de 1,095, 0,620, 0,294, 0,112, 0,040 et 0,018, avec 13,4 Go de mémoire GPU maximale rapportée.
+Cette expérience est distincte des versions v1/v2 obligatoires de Polytechnique. Le notebook Boutique est un fichier séparé : [ouvrir dans Colab](https://colab.research.google.com/github/oussama12358/llm-lab/blob/evaluation-verified-work/finetune/boutique_personnalisee_colab.ipynb). Il charge `lamini/product-catalog-questions`, un catalogue public sous CC BY 4.0 construit à partir du jeu Instacart de Kaggle. Il sélectionne au maximum 300 produits, avec séparation par produit entre entraînement et test. Ce catalogue décrit des produits publics, pas les stocks, prix ou politiques d’une boutique réelle. Si l’enseignant exige des données propres à une boutique réelle pour le bonus B, cette expérience ne suffit pas à le démontrer. Les sorties visibles dans Colab indiquent 27 443 lignes brutes, 300 produits uniques retenus (240 entraînement, 60 test), et une Tesla T4 de 14,6 Go. Le fine-tuning LoRA a été exécuté pendant 6 époques. Les pertes moyennes affichées étaient de 1,095, 0,620, 0,294, 0,112, 0,040 et 0,018, avec 13,4 Go de mémoire GPU maximale rapportée.
 
 Sur les 10 premières questions de test, le rappel lexical est passé de 2,3 % avant à 37,2 % après l’entraînement ; aucune réponse n’a atteint 80 %. Ce résultat montre un apprentissage, mais la qualité mesurée reste insuffisante pour présenter le modèle comme prêt pour les clients.
 
@@ -74,7 +68,7 @@ Le titre, le bandeau, la couleur principale et le message de bienvenue ont été
 
 La bascule directe des profils et les réponses de santé ont été vérifiées. Une requête sans code d’accès a été refusée.
 
-### Preuves du bonus A
+## Bonus A — bascule directe entre v1 et v2
 
 - [Réponse avec v1](rendu/bonus-a-v1.png)
 - [Réponse avec v2](rendu/bonus-a-v2.png)
