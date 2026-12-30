@@ -67,7 +67,16 @@ La bascule directe des profils et les réponses de santé ont été vérifiées.
 - [Lab 7 — Réponse RAG sur les frais](rendu/lab7-rag-frais.png)
 - [Lab 7 — Réponse RAG sur le TEF](rendu/lab7-rag-tef.png)
 
-Les quatre mesures historiques de rappel du Lab 7 restent à retrouver. Les mesures Colab ci-dessus correspondent à une évaluation différente.
+### Mesures du Lab 7 — nouvelle exécution du 29 décembre 2026
+
+Les deux modèles ont été évalués sur les 58 questions de `finetune/test.jsonl`, chacun avec et sans RAG. Les 232 réponses uniques ont été vérifiées. Le calcul utilise le rappel lexical de `finetune/evaluer.py`, avec une température de 0 et une limite de 200 tokens.
+
+| Modèle | Sans RAG | Avec RAG |
+| --- | --- | --- |
+| `llama3.2:3b` | 19,4 % | 56,7 % |
+| `eps-assistant:latest` | 88,3 % | 89,9 % |
+
+[Scores par question](rendu/lab7-evaluation-20261229.json). Le RAG utilise les passages et le seuil configurés dans l’application. Le rappel lexical ne mesure pas à lui seul l’exactitude des réponses. Ces résultats proviennent de cette nouvelle exécution. Les mesures Colab ci-dessus correspondent à une évaluation différente.
 
 Aucune fusion dans `main` n’a été effectuée.
 
