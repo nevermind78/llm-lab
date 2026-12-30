@@ -27,7 +27,15 @@ Les deux entraînements ont été exécutés séparément pendant 6 époques. Po
 
 Les captures historiques de ce notebook documentent un entraînement précédent sur 43 faits fictifs de démonstration (172 exemples d’entraînement et 43 questions de test). Sur la Tesla T4, six époques ont alors été exécutées. La perte moyenne par époque était de 1,212, 0,129, 0,038, 0,013, 0,001 et 0,001. La mémoire maximale rapportée était de 9,2 Go. Le rappel lexical sur les 10 questions mesurées est passé de 38,0 % avant l’entraînement à 100,0 % après, de 0/10 à 10/10 réponses au seuil de 80 %.
 
-Le notebook a depuis été modifié pour charger `lamini/product-catalog-questions`, un catalogue public sous CC BY 4.0 construit à partir du jeu Instacart de Kaggle. Il sélectionne au maximum 300 produits, avec séparation par produit entre entraînement et test. **Cette nouvelle version du notebook n’a pas encore été exécutée** : aucun résultat d’entraînement, export GGUF ni checksum ne lui est attribué. Le catalogue décrit des produits publics, pas les stocks, prix ou politiques d’une boutique réelle.
+Le notebook a depuis été modifié pour charger `lamini/product-catalog-questions`, un catalogue public sous CC BY 4.0 construit à partir du jeu Instacart de Kaggle. Il sélectionne au maximum 300 produits, avec séparation par produit entre entraînement et test. Le catalogue décrit des produits publics, pas les stocks, prix ou politiques d’une boutique réelle.
+
+#### Exécution sur le catalogue public
+
+Les sorties visibles dans Colab indiquent 27 443 lignes brutes, 300 produits uniques retenus (240 entraînement, 60 test), et une Tesla T4 de 14,6 Go. Le fine-tuning LoRA a été exécuté pendant 6 époques. Les pertes moyennes affichées étaient de 1,095, 0,620, 0,294, 0,112, 0,040 et 0,018, avec 13,4 Go de mémoire GPU maximale rapportée.
+
+Sur les 10 premières questions de test, le rappel lexical est passé de 2,3 % avant à 37,2 % après l’entraînement ; aucune réponse n’a atteint 80 %. Ce résultat montre un apprentissage, mais la qualité mesurée reste insuffisante pour présenter le modèle comme prêt pour les clients.
+
+Colab a affiché l’export quantifié `/content/boutique-atlas-catalogue-q4_k_m.gguf`, taille 2 019 377 312 octets. La cellule de validation a confirmé l’en-tête GGUF et affiché le SHA-256 `5d2b02656ca968bb8914536903ce821114e595cfb6968165ea820ee601b068fd`. L’export et ces sorties sont confirmés dans l’exécution Colab ; leur disponibilité après la session Colab reste à vérifier. Le modèle n’a pas été transféré au registre S3 ni déployé.
 
 La fusion de l’adaptateur et l’export GGUF f16 vers `/content/f16.gguf` figurent dans les sorties enregistrées du notebook. La sortie finale de la quantification Q4_K_M n’est pas présente. La cellule SHA-256 a échoué avec `NameError: SORTIE is not defined` après une réinitialisation du runtime. Le T4 est de nouveau connecté sous le compte Colab choisi, mais l’espace de fichiers de cette nouvelle session ne contient que `sample_data`. L’adaptateur et les exports ne sont donc pas disponibles dans le runtime courant. Le GGUF Q4, son checksum et tout éventuel transfert S3 restent à vérifier.
 
