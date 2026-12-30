@@ -2,7 +2,7 @@
 
 ## État des labs
 
-Les labs 4 à 7 ont été déclarés terminés par l’étudiant. Les quatre rappels du Lab 7 ont été mesurés à nouveau, comme indiqué plus bas.
+Les éléments disponibles pour les labs 4 à 7 figurent dans les sections suivantes. Les quatre rappels du Lab 7 sont présentés avec les résultats de la nouvelle évaluation.
 
 ## Entraînement et évaluation dans Colab
 
