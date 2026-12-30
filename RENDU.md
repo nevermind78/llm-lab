@@ -24,7 +24,7 @@ Les deux entraînements ont été exécutés séparément pendant 6 époques. Po
 - [Sorties de l’entraînement v1](rendu/bonus-b-notebook-v1.png)
 - [Sorties de l’entraînement v2](rendu/bonus-b-notebook-v2.png)
 
-Le notebook exécuté utilise `SOURCE = "eps"`, le jeu du cours. La preuve d’un jeu de faits personnel `SOURCE = "perso"` demandé pour le bonus reste à fournir.
+Le notebook exécuté utilise `SOURCE = "eps"`, le jeu du cours. Un [notebook boutique](finetune/boutique_personnalisee_colab.ipynb) prépare `SOURCE = "perso"` avec des faits fictifs de démonstration. Son entraînement reste à effectuer. Colab a refusé l’accès au GPU gratuit en raison de sa limite d’utilisation. Des faits réels de la boutique et une exécution réussie restent nécessaires pour établir la preuve personnelle du bonus.
 
 ## Registre et exports
 
@@ -39,6 +39,8 @@ Chaque fichier contient 2 019 377 312 octets. Les empreintes sont utilisées par
 
 [Résultat de la vérification S3 du versionnage et des dates de dépôt](rendu/registre-s3-20261229.json).
 
+[Console S3 — versionnage activé](rendu/s3-versionnage-console.png).
+
 ## Déploiement et retour arrière
 
 Les exécutions du pipeline ont réussi dans cet ordre
@@ -52,6 +54,8 @@ La réponse de santé a confirmé le modèle prêt. La version en service après
 
 [Exécution du pipeline après ajout des profils](https://github.com/oussama12358/llm-lab/actions/runs/52541097130)
 
+[Journal du déploiement v2 — vérification SHA-256](rendu/pipeline-v2-sha256.png).
+
 ## Interface et tests
 
 Le titre, le bandeau, la couleur principale et le message de bienvenue ont été personnalisés pour Assistant Polytechnique Sousse. L’interface affiche le modèle associé aux réponses. Deux tests locaux ont réussi, ainsi que les tests du pipeline.
@@ -62,6 +66,8 @@ La bascule directe des profils et les réponses de santé ont été vérifiées.
 
 - [Réponse avec v1](rendu/bonus-a-v1.png)
 - [Réponse avec v2](rendu/bonus-a-v2.png)
+- [Session directe — réponse v2](rendu/bonus-a-v2-session-directe.png)
+- [Même session — bascule vers v1 sans rechargement](rendu/bonus-a-bascule-directe.png)
 
 Après la bascule de retour, la dernière vérification de santé indiquait `mon-assistant:v2`. Le profil v2 avait été restauré. Les commits de documentation sur `evaluation-verified-work` ne déclenchent pas le déploiement automatique configuré pour `main`.
 
