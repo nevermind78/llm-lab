@@ -24,7 +24,7 @@ Les deux entraînements ont été exécutés séparément pendant 6 époques. Po
 - [Sorties de l’entraînement v1](rendu/bonus-b-notebook-v1.png)
 - [Sorties de l’entraînement v2](rendu/bonus-b-notebook-v2.png)
 
-Le notebook exécuté utilise `SOURCE = "eps"`, le jeu du cours. Un [notebook boutique](finetune/boutique_personnalisee_colab.ipynb) prépare `SOURCE = "perso"` avec des faits fictifs de démonstration. Son entraînement reste à effectuer. Colab a refusé l’accès au GPU gratuit en raison de sa limite d’utilisation. Des faits réels de la boutique et une exécution réussie restent nécessaires pour établir la preuve personnelle du bonus.
+Le notebook exécuté utilise `SOURCE = "eps"`, le jeu du cours. Un [notebook boutique](finetune/boutique_personnalisee_colab.ipynb) prépare `SOURCE = "perso"` avec des faits fictifs de démonstration. Son entraînement reste à effectuer. Une nouvelle tentative a laissé Colab sur un runtime CPU, et le test a confirmé que CUDA n’était pas disponible. Des faits réels de la boutique et une exécution réussie restent nécessaires pour établir la preuve personnelle du bonus.
 
 ## Registre et exports
 
