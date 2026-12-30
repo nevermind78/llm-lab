@@ -24,14 +24,6 @@ Une Tesla T4 de 14,6 Go a été utilisée. Le jeu du cours contient 58 faits, 23
 
 Les deux entraînements ont été exécutés séparément pendant 6 époques. Pour v2, le lot était de 2 et le taux d’apprentissage de 0,0001, avec checkpointing des gradients. Le rappel lexical ne garantit pas l’exactitude factuelle.
 
-## Bonus B — fine-tuning Colab supplémentaire : Boutique Atlas
-
-Cette expérience est distincte des versions v1/v2 obligatoires de Polytechnique. Le notebook Boutique est un fichier séparé : [ouvrir dans Colab](https://colab.research.google.com/github/oussama12358/llm-lab/blob/evaluation-verified-work/finetune/boutique_personnalisee_colab.ipynb). Il charge `lamini/product-catalog-questions`, un catalogue public sous CC BY 4.0 construit à partir du jeu Instacart de Kaggle. Il sélectionne au maximum 300 produits, avec séparation par produit entre entraînement et test. Ce catalogue décrit des produits publics, pas les stocks, prix ou politiques d’une boutique réelle. Si l’enseignant exige des données propres à une boutique réelle pour le bonus B, cette expérience ne suffit pas à le démontrer. Les sorties visibles dans Colab indiquent 27 443 lignes brutes, 300 produits uniques retenus (240 entraînement, 60 test), et une Tesla T4 de 14,6 Go. Le fine-tuning LoRA a été exécuté pendant 6 époques. Les pertes moyennes affichées étaient de 1,095, 0,620, 0,294, 0,112, 0,040 et 0,018, avec 13,4 Go de mémoire GPU maximale rapportée.
-
-Sur les 10 premières questions de test, le rappel lexical est passé de 2,3 % avant à 37,2 % après l’entraînement ; aucune réponse n’a atteint 80 %. Ce résultat montre un apprentissage, mais la qualité mesurée reste insuffisante pour présenter le modèle comme prêt pour les clients.
-
-Colab a affiché l’export quantifié `/content/boutique-atlas-catalogue-q4_k_m.gguf`, taille 2 019 377 312 octets. La cellule de validation a confirmé l’en-tête GGUF et affiché le SHA-256 `5d2b02656ca968bb8914536903ce821114e595cfb6968165ea820ee601b068fd`. L’export et ces sorties sont confirmés dans l’exécution Colab ; leur disponibilité après la session Colab reste à vérifier. Le modèle n’a pas été transféré au registre S3 ni déployé.
-
 ## Registre et exports
 
 Les deux exports Q4_K_M ont un en-tête GGUF. Le registre S3 existant `llm-lab-modeles-403213001826` a le versionnage activé.
@@ -68,17 +60,6 @@ Le titre, le bandeau, la couleur principale et le message de bienvenue ont été
 
 La bascule directe des profils et les réponses de santé ont été vérifiées. Une requête sans code d’accès a été refusée.
 
-## Bonus A — bascule directe entre v1 et v2
-
-- [Réponse avec v1](rendu/bonus-a-v1.png)
-- [Réponse avec v2](rendu/bonus-a-v2.png)
-- [Session directe — réponse v2](rendu/bonus-a-v2-session-directe.png)
-- [Même session — bascule vers v1 sans rechargement](rendu/bonus-a-bascule-directe.png)
-
-Après la bascule de retour, la dernière vérification de santé indiquait `mon-assistant:v2`. Le profil v2 avait été restauré. Les commits de documentation sur `evaluation-verified-work` ne déclenchent pas le déploiement automatique configuré pour `main`.
-
-En production, une bascule par commit conserve la configuration choisie dans Git, permet de relire les changements et fournit un historique des déploiements et retours arrière.
-
 ## Preuves des labs 4 à 7
 
 - [Lab 4 — Sorties CloudFormation](rendu/lab4-cloudformation-sorties.png)
@@ -107,3 +88,22 @@ Aucune fusion dans `main` n’a été effectuée.
 3. L’URL d’envoi temporaire permet à Colab de transférer le fichier vers l’emplacement prévu sans enregistrer les identifiants AWS dans le notebook.
 4. Les chemins v1 et v2 organisent les versions applicatives. Le versionnage S3 conserve aussi les révisions successives d’une même clé.
 5. Le script réutilise un modèle déjà présent dans Ollama, ce qui accélère un retour arrière. Avec 20 versions, il faudrait suivre les empreintes, l’espace disque, les versions encore utilisées et une politique de rétention.
+
+## Bonus A — bascule directe entre v1 et v2
+
+- [Réponse avec v1](rendu/bonus-a-v1.png)
+- [Réponse avec v2](rendu/bonus-a-v2.png)
+- [Session directe — réponse v2](rendu/bonus-a-v2-session-directe.png)
+- [Même session — bascule vers v1 sans rechargement](rendu/bonus-a-bascule-directe.png)
+
+Après la bascule de retour, la dernière vérification de santé indiquait `mon-assistant:v2`. Le profil v2 avait été restauré. Les commits de documentation sur `evaluation-verified-work` ne déclenchent pas le déploiement automatique configuré pour `main`.
+
+En production, une bascule par commit conserve la configuration choisie dans Git, permet de relire les changements et fournit un historique des déploiements et retours arrière.
+
+## Bonus B — fine-tuning Colab supplémentaire : Boutique Atlas
+
+Cette expérience est distincte des versions v1/v2 obligatoires de Polytechnique. Le notebook Boutique est un fichier séparé : [ouvrir dans Colab](https://colab.research.google.com/github/oussama12358/llm-lab/blob/evaluation-verified-work/finetune/boutique_personnalisee_colab.ipynb). Il charge `lamini/product-catalog-questions`, un catalogue public sous CC BY 4.0 construit à partir du jeu Instacart de Kaggle. Il sélectionne au maximum 300 produits, avec séparation par produit entre entraînement et test. Ce catalogue décrit des produits publics, pas les stocks, prix ou politiques d’une boutique réelle. Si l’enseignant exige des données propres à une boutique réelle pour le bonus B, cette expérience ne suffit pas à le démontrer. Les sorties visibles dans Colab indiquent 27 443 lignes brutes, 300 produits uniques retenus (240 entraînement, 60 test), et une Tesla T4 de 14,6 Go. Le fine-tuning LoRA a été exécuté pendant 6 époques. Les pertes moyennes affichées étaient de 1,095, 0,620, 0,294, 0,112, 0,040 et 0,018, avec 13,4 Go de mémoire GPU maximale rapportée.
+
+Sur les 10 premières questions de test, le rappel lexical est passé de 2,3 % avant à 37,2 % après l’entraînement ; aucune réponse n’a atteint 80 %. Ce résultat montre un apprentissage, mais la qualité mesurée reste insuffisante pour présenter le modèle comme prêt pour les clients.
+
+Colab a affiché l’export quantifié `/content/boutique-atlas-catalogue-q4_k_m.gguf`, taille 2 019 377 312 octets. La cellule de validation a confirmé l’en-tête GGUF et affiché le SHA-256 `5d2b02656ca968bb8914536903ce821114e595cfb6968165ea820ee601b068fd`. L’export et ces sorties sont confirmés dans l’exécution Colab ; leur disponibilité après la session Colab reste à vérifier. Le modèle n’a pas été transféré au registre S3 ni déployé.
