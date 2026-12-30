@@ -1,0 +1,11 @@
+{
+  "verification": "2026-12-29",
+  "bucket": "llm-lab-modeles-403213001826",
+  "versioning": {
+    "Status": "Enabled"
+  },
+  "versions": [
+    ["mon-assistant/v1/model.gguf", "2026-12-29T13:39:00+00:00", 2019377312],
+    ["mon-assistant/v2/model.gguf", "2026-12-29T13:47:05+00:00", 2019377312]
+  ]
+}

@@ -2,7 +2,7 @@
 
 ## État des labs
 
-Les labs 4 à 7 ont été déclarés terminés par l’étudiant. Ils n’ont pas été refaits.
+Les labs 4 à 7 ont été déclarés terminés par l’étudiant. Les quatre rappels du Lab 7 ont été mesurés à nouveau, comme indiqué plus bas.
 
 ## Entraînement et évaluation dans Colab
 
@@ -24,6 +24,8 @@ Les deux entraînements ont été exécutés séparément pendant 6 époques. Po
 - [Sorties de l’entraînement v1](rendu/bonus-b-notebook-v1.png)
 - [Sorties de l’entraînement v2](rendu/bonus-b-notebook-v2.png)
 
+Le notebook exécuté utilise `SOURCE = "eps"`, le jeu du cours. La preuve d’un jeu de faits personnel `SOURCE = "perso"` demandé pour le bonus reste à fournir.
+
 ## Registre et exports
 
 Les deux exports Q4_K_M ont un en-tête GGUF. Le registre S3 existant `llm-lab-modeles-403213001826` a le versionnage activé.
@@ -34,6 +36,8 @@ Les deux exports Q4_K_M ont un en-tête GGUF. Le registre S3 existant `llm-lab-m
 | v2 | `mon-assistant/v2/model.gguf` | `c2fb74955ed76c95f454e663ffc57460ffb17ffee0a681589eb40f1bdbe6452f` |
 
 Chaque fichier contient 2 019 377 312 octets. Les empreintes sont utilisées par le pipeline pour vérifier les téléchargements.
+
+[Résultat de la vérification S3 du versionnage et des dates de dépôt](rendu/registre-s3-20261229.json).
 
 ## Déploiement et retour arrière
 
@@ -58,6 +62,10 @@ La bascule directe des profils et les réponses de santé ont été vérifiées.
 
 - [Réponse avec v1](rendu/bonus-a-v1.png)
 - [Réponse avec v2](rendu/bonus-a-v2.png)
+
+Après la bascule de retour, la dernière vérification de santé indiquait `mon-assistant:v2`. Le profil v2 avait été restauré. Les commits de documentation sur `evaluation-verified-work` ne déclenchent pas le déploiement automatique configuré pour `main`.
+
+En production, une bascule par commit conserve la configuration choisie dans Git, permet de relire les changements et fournit un historique des déploiements et retours arrière.
 
 ## Preuves des labs 4 à 7
 
