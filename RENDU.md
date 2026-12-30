@@ -23,8 +23,13 @@ Les deux entraînements ont été exécutés séparément pendant 6 époques. Po
 
 - [Sorties de l’entraînement v1](rendu/bonus-b-notebook-v1.png)
 - [Sorties de l’entraînement v2](rendu/bonus-b-notebook-v2.png)
+- [Notebook boutique dans Colab](https://colab.research.google.com/github/oussama12358/llm-lab/blob/evaluation-verified-work/finetune/boutique_personnalisee_colab.ipynb)
 
-Le notebook exécuté utilise `SOURCE = "eps"`, le jeu du cours. Un [notebook boutique](finetune/boutique_personnalisee_colab.ipynb) prépare `SOURCE = "perso"` avec des faits fictifs de démonstration. Son entraînement reste à effectuer. Une nouvelle tentative a laissé Colab sur un runtime CPU, et le test a confirmé que CUDA n’était pas disponible. Des faits réels de la boutique et une exécution réussie restent nécessaires pour établir la preuve personnelle du bonus.
+Le notebook boutique utilise `SOURCE = "perso"` avec 43 faits fictifs de démonstration, 172 exemples d’entraînement et 43 questions de test. Sur la Tesla T4, six époques ont été exécutées. La perte moyenne par époque était de 1,212, 0,129, 0,038, 0,013, 0,001 et 0,001. La mémoire maximale rapportée était de 9,2 Go. Le rappel lexical sur les 10 questions mesurées est passé de 38,0 % avant l’entraînement à 100,0 % après, de 0/10 à 10/10 réponses au seuil de 80 %.
+
+La fusion de l’adaptateur et l’export GGUF f16 vers `/content/f16.gguf` sont affichés comme réussis dans Colab. La sortie finale de la quantification Q4_K_M n’est pas présente. La cellule SHA-256 a échoué avec `NameError: SORTIE is not defined` après la réinitialisation du runtime. La dernière capture montrait le runtime T4 connecté, mais la lecture suivante de Colab a expiré. Le GGUF quantifié, son checksum et tout éventuel transfert S3 restent à vérifier.
+
+Ces faits sont fictifs et servent à tester le notebook. Ils ne constituent pas un jeu de données personnel vérifié pour une boutique réelle. Le résultat de 100 % concerne 10 questions d’un petit jeu synthétique et ne démontre pas l’exactitude sur des informations réelles.
 
 ## Registre et exports
 
