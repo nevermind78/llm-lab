@@ -10,8 +10,8 @@ Le tableau ci-dessous concerne uniquement l’assistant Polytechnique entraîné
 
 - [Notebook Colab Polytechnique — source](https://colab.research.google.com/github/oussama12358/llm-lab/blob/evaluation-verified-work/finetune/fine_tuning_colab.ipynb)
 - [Notebook exécuté — sorties v1 et v2](rendu/fine_tuning_execute.ipynb)
-- [Sorties d’entraînement v1](rendu/polytechnique-v1-entrainement.png)
-- [Sorties d’entraînement v2](rendu/polytechnique-v2-entrainement.png)
+- ![Sorties d’entraînement v1](rendu/polytechnique-v1-entrainement.png)
+- ![Sorties d’entraînement v2](rendu/polytechnique-v2-entrainement.png)
 
 Une Tesla T4 de 14,6 Go a été utilisée. Le jeu du cours contient 58 faits, 232 exemples d’entraînement et 58 questions de test. Les faits doivent être validés par l’école avant usage réel.
 
@@ -37,7 +37,7 @@ Chaque fichier contient 2 019 377 312 octets. Les empreintes sont utilisées par
 
 [Résultat de la vérification S3 du versionnage et des dates de dépôt](rendu/registre-s3-20261229.json).
 
-[Console S3 — versionnage activé](rendu/s3-versionnage-console.png).
+![Console S3 — versionnage activé](rendu/s3-versionnage-console.png)
 
 ## Déploiement et retour arrière
 
@@ -52,7 +52,7 @@ La réponse de santé a confirmé le modèle prêt. La version en service après
 
 [Exécution du pipeline après ajout des profils](https://github.com/oussama12358/llm-lab/actions/runs/52541097130)
 
-[Journal du déploiement v2 — vérification SHA-256](rendu/pipeline-v2-sha256.png).
+![Journal du déploiement v2 — vérification SHA-256](rendu/pipeline-v2-sha256.png)
 
 ## Interface et tests
 
@@ -62,11 +62,11 @@ La bascule directe des profils et les réponses de santé ont été vérifiées.
 
 ## Preuves des labs 4 à 7
 
-- [Lab 4 — Sorties CloudFormation](rendu/lab4-cloudformation-sorties.png)
-- [Lab 5 — Historique GitHub Actions](rendu/lab5-actions-historique.png)
-- [Lab 6 — Réponse sur l’adresse de l’école avec le modèle actuel](rendu/lab6-adresse-modele-actuel.png)
-- [Lab 7 — Réponse RAG sur les frais](rendu/lab7-rag-frais.png)
-- [Lab 7 — Réponse RAG sur le TEF](rendu/lab7-rag-tef.png)
+- ![Lab 4 — Sorties CloudFormation](rendu/lab4-cloudformation-sorties.png)
+- ![Lab 5 — Historique GitHub Actions](rendu/lab5-actions-historique.png)
+- ![Lab 6 — Réponse sur l’adresse de l’école avec le modèle actuel](rendu/lab6-adresse-modele-actuel.png)
+- ![Lab 7 — Réponse RAG sur les frais](rendu/lab7-rag-frais.png)
+- ![Lab 7 — Réponse RAG sur le TEF](rendu/lab7-rag-tef.png)
 
 ### Mesures du Lab 7 — nouvelle exécution du 29 décembre 2026
 
@@ -91,10 +91,10 @@ Aucune fusion dans `main` n’a été effectuée.
 
 ## Bonus A — bascule directe entre v1 et v2
 
-- [Réponse avec v1](rendu/bonus-a-v1.png)
-- [Réponse avec v2](rendu/bonus-a-v2.png)
-- [Session directe — réponse v2](rendu/bonus-a-v2-session-directe.png)
-- [Même session — bascule vers v1 sans rechargement](rendu/bonus-a-bascule-directe.png)
+- ![Réponse avec v1](rendu/bonus-a-v1.png)
+- ![Réponse avec v2](rendu/bonus-a-v2.png)
+- ![Session directe — réponse v2](rendu/bonus-a-v2-session-directe.png)
+- ![Même session — bascule vers v1 sans rechargement](rendu/bonus-a-bascule-directe.png)
 
 Après la bascule de retour, la dernière vérification de santé indiquait `mon-assistant:v2`. Le profil v2 avait été restauré. Les commits de documentation sur `evaluation-verified-work` ne déclenchent pas le déploiement automatique configuré pour `main`.
 
