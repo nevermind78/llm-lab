@@ -38,6 +38,8 @@ Chaque fichier contient 2 019 377 312 octets. Les empreintes sont utilisées par
 
 [Résultat de la vérification S3 du versionnage et des dates de dépôt](rendu/registre-s3-20261229.json).
 
+Une vérification AWS en lecture seule du 1er janvier 2027 a de nouveau confirmé le versionnage activé et listé les quatre objets GGUF. Les clés Boutique ont chacune une version S3 active, datée du 31 décembre 2026 ; les clés Polytechnique v1/v2 datent du 29 décembre 2026. [Snapshot des versions, dates et tailles](rendu/registre-s3-20270101.json).
+
 ![Console S3 — versionnage activé](rendu/s3-versionnage-console.png)
 
 ## Déploiement et retour arrière
@@ -57,7 +59,7 @@ La réponse de santé a confirmé le modèle prêt. La version en service après
 
 ## Interface et tests
 
-Le titre, le bandeau, la couleur principale et le message de bienvenue ont été personnalisés pour Assistant Polytechnique Sousse. L’interface affiche le modèle associé aux réponses. Deux tests locaux ont réussi, ainsi que les tests du pipeline.
+Le titre, le bandeau, la couleur principale et le message de bienvenue ont été personnalisés pour Assistant Polytechnique Sousse. L’interface affiche le modèle associé aux réponses. La suite locale a réussi avec 12 tests ; les exécutions du pipeline sont liées plus haut.
 
 La bascule directe des profils et les réponses de santé ont été vérifiées. Une requête sans code d’accès a été refusée.
 
@@ -109,4 +111,16 @@ Le notebook enregistré indique 27 443 lignes brutes, 300 produits retenus (240 
 
 La validation enregistrée dans le notebook a confirmé l’en-tête GGUF du fichier `/content/boutique-atlas-catalogue-q4_k_m.gguf`, de 2 019 377 312 octets, et affiché le SHA-256 `73d4d996f80ca793bbdd815e47500971b28dcabc6d84193623d0be0b9c1987c9`. Le fichier local a la même taille et la même empreinte.
 
-Dans le registre S3 versionné, l’objet `boutique-atlas/boutique-atlas-catalogue-q4_k_m.gguf` porte le SHA-256 complet `73d4d996f80ca793bbdd815e47500971b28dcabc6d84193623d0be0b9c1987c9`, qui correspond à l’export enregistré et au fichier local. L’objet `boutique-atlas/v1/boutique-atlas-catalogue-q4_k_m.gguf` existe aussi et a la même taille, mais S3 ne fournit pour lui qu’un checksum CRC64NVME ; son identité avec cet export n’est pas vérifiée. Aucun déploiement Boutique Atlas n’a été effectué. Le contrôle de disponibilité a indiqué que l’exécution SSM n’était pas disponible.
+Dans le registre S3 versionné, l’objet `boutique-atlas/boutique-atlas-catalogue-q4_k_m.gguf` porte le SHA-256 complet `73d4d996f80ca793bbdd815e47500971b28dcabc6d84193623d0be0b9c1987c9`, qui correspond à l’export enregistré et au fichier local. L’objet `boutique-atlas/v1/boutique-atlas-catalogue-q4_k_m.gguf` existe aussi et a la même taille, mais S3 ne fournit pour lui qu’un checksum CRC64NVME ; son identité avec cet export n’est pas vérifiée.
+
+Le rapport de disponibilité `pc_assistant_safe` indique encore `ssm_execution_available=false`, mais l’accès SSM a été vérifié avec AWS Systems Manager Run Command sur l’instance existante. Le volume EBS racine a été agrandi de 30 à 40 Gio après autorisation ; après extension de la partition et du système de fichiers XFS, environ 14 Gio étaient disponibles.
+
+Le modèle Boutique a ensuite été installé avec le script de déploiement existant sous le nom Ollama `boutique-atlas:catalogue`. L’API de l’application a répondu HTTP 200 à une question de test sur le catalogue. La réponse a cité la catégorie « Home Decor ». L’application a ensuite été remise sur `mon-assistant:v2` avec le profil v2 existant ; `/api/health` a confirmé `modele_pret=true`. Les deux modèles Polytechnique restent installés, et `boutique-atlas:catalogue` reste présent dans Ollama. Le modèle actif de l’application est donc Polytechnique v2 ; le modèle Boutique n’est pas l’actuel modèle par défaut.
+
+L’objet Boutique utilisé est `s3://llm-lab-modeles-403213001826/boutique-atlas/boutique-atlas-catalogue-q4_k_m.gguf`. Son empreinte locale vérifiée est `73d4d996f80ca793bbdd815e47500971b28dcabc6d84193623d0be0b9c1987c9`. L’objet distinct sous `boutique-atlas/v1/` n’a pas de checksum SHA-256 exploitable pour comparaison ; son identité avec cet export n’est pas établie. Le déploiement Boutique a utilisé le premier objet, dont l’empreinte correspond au fichier exporté documenté plus haut.
+
+Cette expérience sur un catalogue public ne remplit pas encore toute la chaîne exigée pour le bonus B : le notebook doit afficher `SOURCE = "perso"` et `MES_FAITS`, et la même empreinte doit être vérifiée dans `deploy/modele.env`, dans le pipeline et dans une capture de l’interface répondant sur ce sujet avec `NOM:v2`. Le dépôt ne contient pas actuellement ces preuves Boutique. Le test HTTP 200 par SSM est un test de fumée de l’application, pas une exécution du pipeline.
+
+## Preuves exactes encore à joindre
+
+Les captures présentes dans `rendu/` couvrent les sorties CloudFormation, l’historique Actions, Lab 6, les essais RAG, S3, le déploiement v2 et la bascule directe. Les pièces suivantes demandées mot à mot dans la fiche ne sont pas présentes comme captures autonomes : les sorties `get-bucket-versioning` et `aws s3 ls`, les deux journaux du premier déploiement v2 et du retour à v1, les interfaces avant/après la partie 8 et le journal GitHub du test volontairement en échec de la tâche 8.5. Les liens Actions et le JSON S3 fournis plus haut restent consultables, mais ne remplacent pas ces captures.

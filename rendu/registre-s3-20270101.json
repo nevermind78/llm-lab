@@ -1,0 +1,39 @@
+{
+  "verification": "2027-01-01",
+  "region": "us-east-1",
+  "bucket": "llm-lab-modeles-403213001826",
+  "versioning": {
+    "Status": "Enabled"
+  },
+  "model_versions": [
+    {
+      "key": "mon-assistant/v1/model.gguf",
+      "version_id": "Xk3XsGtMbqmfLYHcrPktB0I417t836qD",
+      "last_modified_utc": "2026-12-29T13:39:00+00:00",
+      "size_bytes": 2019377312,
+      "is_latest": true
+    },
+    {
+      "key": "mon-assistant/v2/model.gguf",
+      "version_id": "qteer8Uu1WRwoK0xPam1ALo_RQbSsZpP",
+      "last_modified_utc": "2026-12-29T13:47:05+00:00",
+      "size_bytes": 2019377312,
+      "is_latest": true
+    },
+    {
+      "key": "boutique-atlas/boutique-atlas-catalogue-q4_k_m.gguf",
+      "version_id": "vvxgHPm.SmqmrF5Al2yTqbHKvPaqqQfv",
+      "last_modified_utc": "2026-12-31T21:17:50+00:00",
+      "size_bytes": 2019377312,
+      "is_latest": true
+    },
+    {
+      "key": "boutique-atlas/v1/boutique-atlas-catalogue-q4_k_m.gguf",
+      "version_id": "JuiIxlWDeIm4TWd.HA_m9RsdJ2WAVVSh",
+      "last_modified_utc": "2026-12-31T20:43:53+00:00",
+      "size_bytes": 2019377312,
+      "is_latest": true
+    }
+  ],
+  "delete_markers": null
+}
