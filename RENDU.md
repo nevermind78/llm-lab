@@ -1,3 +1,4 @@
+
 # Rendu — évaluation
 
 ## État des labs
@@ -105,5 +106,8 @@ En production, une bascule par commit conserve la configuration choisie dans Git
 Cette expérience est distincte des versions v1/v2 obligatoires de Polytechnique. Le notebook Boutique est un fichier séparé : [ouvrir dans Colab](https://colab.research.google.com/github/oussama12358/llm-lab/blob/evaluation-verified-work/finetune/boutique_personnalisee_colab.ipynb). Il charge `lamini/product-catalog-questions`, un catalogue public sous CC BY 4.0 construit à partir du jeu Instacart de Kaggle. Il sélectionne au maximum 300 produits, avec séparation par produit entre entraînement et test. Ce catalogue décrit des produits publics, pas les stocks, prix ou politiques d’une boutique réelle. Si l’enseignant exige des données propres à une boutique réelle pour le bonus B, cette expérience ne suffit pas à le démontrer. Les sorties visibles dans Colab indiquent 27 443 lignes brutes, 300 produits uniques retenus (240 entraînement, 60 test), et une Tesla T4 de 14,6 Go. Le fine-tuning LoRA a été exécuté pendant 6 époques. Les pertes moyennes affichées étaient de 1,095, 0,620, 0,294, 0,112, 0,040 et 0,018, avec 13,4 Go de mémoire GPU maximale rapportée.
 
 Sur les 10 premières questions de test, le rappel lexical est passé de 2,3 % avant à 37,2 % après l’entraînement ; aucune réponse n’a atteint 80 %. Ce résultat montre un apprentissage, mais la qualité mesurée reste insuffisante pour présenter le modèle comme prêt pour les clients.
+Colab a affiché l’export quantifié `/content/boutique-atlas-catalogue-q4_k_m.gguf`, taille 2 019 377 312 octets. La cellule de validation a confirmé l’en-tête GGUF et affiché le SHA-256 `5d2b02656ca968bb8914536903ce821114e595cfb6968165ea820ee601b068fd`.
 
-Colab a affiché l’export quantifié `/content/boutique-atlas-catalogue-q4_k_m.gguf`, taille 2 019 377 312 octets. La cellule de validation a confirmé l’en-tête GGUF et affiché le SHA-256 `5d2b02656ca968bb8914536903ce821114e595cfb6968165ea820ee601b068fd`. L’export et ces sorties sont confirmés dans l’exécution Colab ; leur disponibilité après la session Colab reste à vérifier. Le modèle n’a pas été transféré au registre S3 ni déployé.
+Le fichier local téléchargé a la même taille, mais son SHA-256 calculé localement est `73d4d996f80ca793bbdd815e47500971b28dcabc6d84193623d0be0b9c1987c9`, différent de la valeur affichée par Colab. La correspondance entre l’export Colab cité et le fichier local reste donc à vérifier.
+
+Le registre S3 contient les objets `boutique-atlas/boutique-atlas-catalogue-q4_k_m.gguf` et `boutique-atlas/v1/boutique-atlas-catalogue-q4_k_m.gguf`, chacun de 2 019 377 312 octets. Pour l’objet sans `/v1`, l’ETag S3 `055d87aa73021f0d40e9d01645b70a66` correspond au MD5 calculé sur le fichier local. Pour l’objet sous `/v1`, le relevé indique un transfert multipart et l’algorithme CRC64NVME, mais ne fournit pas la valeur du checksum. Aucun déploiement Boutique Atlas n’a été exécuté.
