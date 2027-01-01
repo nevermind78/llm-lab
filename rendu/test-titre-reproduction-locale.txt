@@ -1,0 +1,20 @@
+Reproduction locale du commit d136f93 (app et tests historiques).
+Commande : python -m pytest -q tests/test_api.py::test_page_accueil
+Code de sortie : 1
+
+F                                                                        [100%]
+================================== FAILURES ===================================
+______________________________ test_page_accueil ______________________________
+
+    def test_page_accueil():
+        r = client.get("/")
+>       assert r.status_code == 200 and "LLM Lab" in r.text
+E       assert (200 == 200 and 'LLM Lab' in '<!doctype html>\r\n<html lang="fr">\r\n<head>\r\n<meta charset="utf-8">\r\n<meta name="viewport" content="width=devic...os questions sur Polytechnique Sousse.\');\r\netat(); setInterval(etat, 15000);\r\n</script>\r\n</body>\r\n</html>\r\n')
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +  and   '<!doctype html>\r\n<html lang="fr">\r\n<head>\r\n<meta charset="utf-8">\r\n<meta name="viewport" content="width=devic...os questions sur Polytechnique Sousse.\');\r\netat(); setInterval(etat, 15000);\r\n</script>\r\n</body>\r\n</html>\r\n' = <Response [200 OK]>.text
+
+tests\test_api.py:34: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_api.py::test_page_accueil - assert (200 == 200 and 'LLM Lab...
+1 failed in 0.75s
+WARN `--no-project` was provided, but no project was found

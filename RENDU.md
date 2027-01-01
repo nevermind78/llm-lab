@@ -57,11 +57,29 @@ La réponse de santé a confirmé le modèle prêt. La version en service après
 
 ![Journal du déploiement v2 — vérification SHA-256](rendu/pipeline-v2-sha256.png)
 
+![Journal du retour à v1 sans téléchargement](rendu/pipeline-retour-v1.png)
+
+Le [journal GitHub du retour à v1](https://github.com/oussama12358/llm-lab/actions/runs/52540110587/job/162574129493) affiche « Déjà présent dans Ollama : rien à télécharger ».
+
 ## Interface et tests
 
 Le titre, le bandeau, la couleur principale et le message de bienvenue ont été personnalisés pour Assistant Polytechnique Sousse. L’interface affiche le modèle associé aux réponses. La suite locale a réussi avec 12 tests ; les exécutions du pipeline sont liées plus haut.
 
 La bascule directe des profils et les réponses de santé ont été vérifiées. Une requête sans code d’accès a été refusée.
+
+### Interface et test du titre, partie 8
+
+Les deux vues suivantes sont des rendus locaux dans Chrome des fichiers HTML historiques, sans connexion à l’API. Avant la personnalisation, le titre de l’onglet était « LLM Lab 5DS » au commit parent de `d136f93`. Après, le commit `d136f93` affiche le titre Polytechnique et le bandeau personnalisé.
+
+![Interface avant, reconstitution locale](rendu/interface-avant-reconstitution.png)
+
+![Interface après, reconstitution locale](rendu/interface-apres-reconstitution.png)
+
+Le test `test_page_accueil` a été réexécuté localement sur les fichiers du commit `d136f93`. Il a échoué parce que l’ancienne assertion cherchait « LLM Lab ». Le commit `5039fb7` a ensuite aligné l’assertion sur le titre personnalisé. La suite actuelle a réussi avec 12 tests. Cette reproduction locale ne constitue pas un journal GitHub Actions historique.
+
+![Échec local du test du titre](rendu/test-titre-reproduction-locale.png)
+
+[Sortie complète de la reproduction locale](rendu/test-titre-reproduction-locale.txt)
 
 ## Preuves des labs 4 à 7
 
@@ -123,4 +141,4 @@ Cette expérience sur un catalogue public ne remplit pas encore toute la chaîne
 
 ## Preuves exactes encore à joindre
 
-Les captures présentes dans `rendu/` couvrent les sorties CloudFormation, l’historique Actions, Lab 6, les essais RAG, S3, le déploiement v2 et la bascule directe. Les pièces suivantes demandées mot à mot dans la fiche ne sont pas présentes comme captures autonomes : les sorties `get-bucket-versioning` et `aws s3 ls`, les deux journaux du premier déploiement v2 et du retour à v1, les interfaces avant/après la partie 8 et le journal GitHub du test volontairement en échec de la tâche 8.5. Les liens Actions et le JSON S3 fournis plus haut restent consultables, mais ne remplacent pas ces captures.
+Les captures de `rendu/` couvrent les sorties CloudFormation, l’historique Actions, Lab 6, les essais RAG, S3, les déploiements v2 et retour à v1 ainsi que la bascule directe. Les interfaces avant/après et le test du titre sont des reproductions locales identifiées comme telles. Il manque encore les captures des commandes `get-bucket-versioning` et `aws s3 ls` dans CloudShell ainsi que le journal GitHub Actions historique du test du titre en échec à la tâche 8.5. Le résultat S3 en JSON est disponible plus haut. Le journal local du test ne prouve pas un échec historique du pipeline.
