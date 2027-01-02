@@ -159,6 +159,12 @@ Le dépôt dans le registre et le déploiement de cette nouvelle version restent
 
 [Liste des versions S3 vérifiée le 2 janvier 2027](rendu/registre-versions-verifie.json). Les clés et dates affichées proviennent de la liste des versions S3.
 
-## Preuves exactes encore à joindre
+## Preuves complémentaires
 
-Les captures de `rendu/` couvrent les sorties CloudFormation, l’historique Actions, Lab 6, les essais RAG, S3, les déploiements v2 et retour à v1 ainsi que la bascule directe. Les interfaces avant/après et le test du titre sont des reproductions locales identifiées comme telles. Il manque encore les captures des commandes `get-bucket-versioning` et `aws s3 ls` dans CloudShell ainsi que le journal GitHub Actions historique du test du titre en échec à la tâche 8.5. Le résultat S3 en JSON est disponible plus haut. Le journal local du test ne prouve pas un échec historique du pipeline.
+Les captures de `rendu/` couvrent les sorties CloudFormation, l’historique Actions, Lab 6, les essais RAG, S3, les déploiements v2 et retour à v1 ainsi que la bascule directe.
+
+![CloudShell — versionnage activé](rendu/s3-versionnage-cloudshell.jpg)
+
+![CloudShell — liste des modèles Polytechnique](rendu/s3-modeles-cloudshell.jpg)
+
+Les interfaces avant/après et le test du titre sont des reproductions locales identifiées comme telles. Le journal GitHub Actions historique du test du titre en échec à la tâche 8.5 reste introuvable. Le journal local du test ne prouve pas un échec historique du pipeline.
