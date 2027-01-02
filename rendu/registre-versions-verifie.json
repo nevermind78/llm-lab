@@ -1,0 +1,53 @@
+{
+  "checked_at_utc": "2027-01-02 08:10:01 UTC",
+  "bucket": "llm-lab-modeles-403213001826",
+  "source": "AWS S3 ListObjectVersions via read-only MCP",
+  "results": [
+    {
+      "prefix": "mon-assistant/",
+      "versions": [
+        {
+          "Key": "mon-assistant/v1/model.gguf",
+          "LastModified": "2026-12-29 13:39:00+00:00",
+          "Size": 2019377312,
+          "IsLatest": true
+        },
+        {
+          "Key": "mon-assistant/v2/model.gguf",
+          "LastModified": "2026-12-29 13:47:05+00:00",
+          "Size": 2019377312,
+          "IsLatest": true
+        }
+      ]
+    },
+    {
+      "prefix": "boutique-atlas/",
+      "versions": [
+        {
+          "Key": "boutique-atlas/",
+          "LastModified": "2026-12-31 20:39:26+00:00",
+          "Size": 0,
+          "IsLatest": true
+        },
+        {
+          "Key": "boutique-atlas/boutique-atlas-catalogue-q4_k_m.gguf",
+          "LastModified": "2026-12-31 21:17:50+00:00",
+          "Size": 2019377312,
+          "IsLatest": true
+        },
+        {
+          "Key": "boutique-atlas/v1/",
+          "LastModified": "2026-12-31 20:40:48+00:00",
+          "Size": 0,
+          "IsLatest": true
+        },
+        {
+          "Key": "boutique-atlas/v1/boutique-atlas-catalogue-q4_k_m.gguf",
+          "LastModified": "2026-12-31 20:43:53+00:00",
+          "Size": 2019377312,
+          "IsLatest": true
+        }
+      ]
+    }
+  ]
+}

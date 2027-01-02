@@ -139,6 +139,10 @@ L’objet Boutique utilisé est `s3://llm-lab-modeles-403213001826/boutique-atla
 
 Cette expérience sur un catalogue public ne remplit pas encore toute la chaîne exigée pour le bonus B : le notebook doit afficher `SOURCE = "perso"` et `MES_FAITS`, et la même empreinte doit être vérifiée dans `deploy/modele.env`, dans le pipeline et dans une capture de l’interface répondant sur ce sujet avec `NOM:v2`. Le dépôt ne contient pas actuellement ces preuves Boutique. Le test HTTP 200 par SSM est un test de fumée de l’application, pas une exécution du pipeline.
 
+Un [notebook distinct pour une sélection de catalogue](finetune/boutique_perso_colab.ipynb) prépare `SOURCE = "perso"` et `MES_FAITS` à partir de 43 fiches publiques sélectionnées de façon reproductible. Il ne contient aucune sortie d’entraînement enregistrée. Une Tesla T4 a été détectée dans Colab, mais la fin de l’entraînement et l’export n’ont pas été vérifiés pour ce notebook. Aucun résultat ni déploiement ne lui est attribué. Les faits restent issus du catalogue public et ne sont pas des données privées de boutique.
+
+[Liste des versions S3 vérifiée le 2 janvier 2027](rendu/registre-versions-verifie.json). Les clés et dates affichées proviennent de la liste des versions S3.
+
 ## Preuves exactes encore à joindre
 
 Les captures de `rendu/` couvrent les sorties CloudFormation, l’historique Actions, Lab 6, les essais RAG, S3, les déploiements v2 et retour à v1 ainsi que la bascule directe. Les interfaces avant/après et le test du titre sont des reproductions locales identifiées comme telles. Il manque encore les captures des commandes `get-bucket-versioning` et `aws s3 ls` dans CloudShell ainsi que le journal GitHub Actions historique du test du titre en échec à la tâche 8.5. Le résultat S3 en JSON est disponible plus haut. Le journal local du test ne prouve pas un échec historique du pipeline.
