@@ -139,7 +139,23 @@ L’objet Boutique utilisé est `s3://llm-lab-modeles-403213001826/boutique-atla
 
 Cette expérience sur un catalogue public ne remplit pas encore toute la chaîne exigée pour le bonus B : le notebook doit afficher `SOURCE = "perso"` et `MES_FAITS`, et la même empreinte doit être vérifiée dans `deploy/modele.env`, dans le pipeline et dans une capture de l’interface répondant sur ce sujet avec `NOM:v2`. Le dépôt ne contient pas actuellement ces preuves Boutique. Le test HTTP 200 par SSM est un test de fumée de l’application, pas une exécution du pipeline.
 
-Un [notebook distinct pour une sélection de catalogue](finetune/boutique_perso_colab.ipynb) prépare `SOURCE = "perso"` et `MES_FAITS` à partir de 43 fiches publiques sélectionnées de façon reproductible. Il ne contient aucune sortie d’entraînement enregistrée. Une Tesla T4 a été détectée dans Colab, mais la fin de l’entraînement et l’export n’ont pas été vérifiés pour ce notebook. Aucun résultat ni déploiement ne lui est attribué. Les faits restent issus du catalogue public et ne sont pas des données privées de boutique.
+### Expérience Boutique Atlas avec sélection personnelle
+
+Le [notebook source distinct](finetune/boutique_perso_colab.ipynb) sélectionne 43 fiches publiques de façon reproductible avec `SOURCE = "perso"` et `MES_FAITS`. Les 172 exemples d’entraînement et les 43 questions de test portent sur les mêmes faits, avec des formulations différentes. Les fiches viennent du catalogue public et ne décrivent pas les données privées d’une boutique.
+
+Le [notebook exécuté dans Colab](rendu/boutique-perso-execute.ipynb) conserve les sorties textuelles. Sur une Tesla T4, les six pertes moyennes ont été 0,726, 0,055, 0,008, 0,001, 0,001 et 0,001. La mémoire maximale indiquée était de 12,5 Go. Le rappel lexical moyen sur les dix premières questions est passé de 8,9 % à 74,0 %, avec 5/10 réponses au seuil de 80 % après entraînement. Cette mesure ne garantit pas l’exactitude factuelle.
+
+Le GGUF exporté contient 2 019 377 312 octets. Son SHA-256, vérifié sur le fichier téléchargé, est `4e6f4bf7e3aceb8257b223757f896ad4ca18988b2196199d48cdb923e3c0eed4`.
+
+![Source et exemples dans Colab](rendu/boutique-perso-donnees-colab.jpg)
+
+![Six époques dans Colab](rendu/boutique-perso-epoques-colab.jpg)
+
+![Évaluation avant et après dans Colab](rendu/boutique-perso-evaluation-colab.jpg)
+
+![Export et empreinte dans Colab](rendu/boutique-perso-export-colab.jpg)
+
+Le dépôt dans le registre et le déploiement de cette nouvelle version restent à vérifier.
 
 [Liste des versions S3 vérifiée le 2 janvier 2027](rendu/registre-versions-verifie.json). Les clés et dates affichées proviennent de la liste des versions S3.
 
